@@ -165,14 +165,15 @@ Ana Nesne | Alan               | Tip    | Zorunluluk  | Açıklama
 `order`   | is_paid            | Bool   | **Zorunlu** | Ödeme durumu. `true`: Ödendi, `false`: Kapıda Tahsilat.
 `order`   | payment_type.key   | String | **Zorunlu** | Ödeme yöntemi kodu (Bkz: Ödeme Tipleri).
 `address` | latitude/longitude | Float  | Opsiyonel   | Koordinat bilgisi. **Not:** Telefonla siparişlerde (CallerID) bu alan `null` gelebilir.
-`address` | city/town          | String | **Zorunlu** | İl ve İlçe bilgisi.
+`address` | city               | String | **Zorunlu** | İl bilgisi.
+`address` | town               | String | Opsiyonel   | İlçe bilgisi. **Not:** Yemeksepeti siparişlerinde bu alan iletilmediği için boş/`null` gelebilir; zorunlu tutulmamalıdır.
 
-Adres bilgisindeki _latitude_ ve _longitude_ bilgisi, _CallerID_ siparişlerinde ve kurye çağır ile oluşturulan siparişlerde iletilmez. Bu yüzden null değer alabilir. Ayrıca neighborhood, building_no, floor ve door_number alanları opsiyoneldir. Ödeme tipinin key bilgisi aşağıdaki değerleri alabilir.
+Adres bilgisindeki _latitude_ ve _longitude_ bilgisi, _CallerID_ siparişlerinde ve kurye çağır ile oluşturulan siparişlerde iletilmez. Bu yüzden null değer alabilir. _Yemeksepeti_ siparişlerinde ilçe (_town_) bilgisi gelmediğinden bu alan da boş olabilir; entegrasyonunuzda _town_ alanını zorunlu tutmayınız. Ayrıca neighborhood, building_no, floor ve door_number alanları opsiyoneldir. Ödeme tipinin key bilgisi aşağıdaki değerleri alabilir.
 
 **Desteklenen Değerler Listesi**:
 
 - Platformlar: `Gofody`, `Yemeksepeti`, `Getir`, `Trendyol`, `Sepetapp`, `Migros`, `Fuudy`, `CallerID`, `WhatsApp`, `Tıkla Gelsin`
-- Ödeme Tipleri (key): `paye`, `setcard`, `sodexo`, `sodexomobile`, `garantipay`, `moneypay`, `edenredonline`, `onlinecard`, `smarticket`, `sodexoonline`, `bkm`, `tokenflexonline`, `pos`, `sepetpara`, `card`, `cash`, `ticket`, `multinet`, `metropol`, `debt`, `winwin`, `tokenflex`, `cio`, `yemekmatik`
+- Ödeme Tipleri (key): `cash`, `card`, `debt`, `moneyyemekonline`, `tokenflexqr`, `payeqr`, `metropolqr`, `setcardqr`, `ticketqr`, `iyzico`, `setcardonline`, `iwalletcode`, `iwallet`, `payecode`, `multinetqr`, `setcardcode`, `metropolcode`, `tokenflexcode`, `tokenflexmobile`, `fire`, `edenredcode`, `edenred`, `multinetcode`, `sodexocode`, `personelyemegi`, `ikram`, `nopayment`, `cuzdan`, `ticketonline`, `edenredonline`, `sepetpara`, `pos`, `multinetonline`, `onlinecard2`, `tokenflexonline`, `garantipay`, `moneypay`, `winwin`, `smarticket`, `tokenflex`, `cio`, `sodexoonline`, `yemekmatik`, `setcard`, `paye`, `metropol`, `ticket`, `multinet`, `sodexomobile`, `sodexo`, `bkm`, `onlinecard`
 
 > **Not:** Bazı ödeme tipleri test ortamında desteklenmeyebilir veya çalışmayabilir. Örneğin `onlinecard` test ortamında kullanılamayabilir.
 
