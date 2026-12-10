@@ -323,19 +323,29 @@
 </tr>
 <tr>
 <td><code>address</code></td>
-<td>city/town</td>
+<td>city</td>
 <td>String</td>
 <td><strong>Zorunlu</strong></td>
-<td>İl ve İlçe bilgisi.</td>
+<td>İl bilgisi.</td>
+</tr>
+<tr>
+<td><code>address</code></td>
+<td>town</td>
+<td>String</td>
+<td>Opsiyonel</td>
+<td>İlçe bilgisi. <strong>Not:</strong> Yemeksepeti siparişlerinde bu alan iletilmediği için boş/<code>null</code> gelebilir; zorunlu tutulmamalıdır.</td>
 </tr>
 </tbody>
 </table>
-<p>Adres bilgisindeki <em>latitude</em> ve <em>longitude</em> bilgisi, <em>CallerID</em> siparişlerinde ve kurye çağır ile oluşturulan siparişlerde iletilmez. Bu yüzden null değer alabilir. Ayrıca neighborhood, building_no, floor ve door_number alanları opsiyoneldir. Ödeme tipinin key bilgisi aşağıdaki değerleri alabilir.</p>
+<p>Adres bilgisindeki <em>latitude</em> ve <em>longitude</em> bilgisi, <em>CallerID</em> siparişlerinde ve kurye çağır ile oluşturulan siparişlerde iletilmez. Bu yüzden null değer alabilir. <em>Yemeksepeti</em> siparişlerinde ilçe (<em>town</em>) bilgisi gelmediğinden bu alan da boş olabilir; entegrasyonunuzda <em>town</em> alanını zorunlu tutmayınız. Ayrıca neighborhood, building_no, floor ve door_number alanları opsiyoneldir. Ödeme tipinin key bilgisi aşağıdaki değerleri alabilir.</p>
 <p><strong>Desteklenen Değerler Listesi</strong>:</p>
 <ul>
 <li>Platformlar: <code>Gofody</code>, <code>Yemeksepeti</code>, <code>Getir</code>, <code>Trendyol</code>, <code>Sepetapp</code>, <code>Migros</code>, <code>Fuudy</code>, <code>CallerID</code>, <code>WhatsApp</code>, <code>Tıkla Gelsin</code></li>
-<li>Ödeme Tipleri (key): <code>paye</code>, <code>setcard</code>, <code>sodexo</code>, <code>sodexomobile</code>, <code>garantipay</code>, <code>moneypay</code>, <code>edenredonline</code>, <code>onlinecard</code>, <code>smarticket</code>, <code>sodexoonline</code>, <code>bkm</code>, <code>tokenflexonline</code>, <code>pos</code>, <code>sepetpara</code>, <code>card</code>, <code>cash</code>, <code>ticket</code>, <code>multinet</code>, <code>metropol</code>, <code>debt</code>, <code>winwin</code>, <code>tokenflex</code>, <code>cio</code>, <code>yemekmatik</code></li>
+<li>Ödeme Tipleri (key): <code>cash</code>, <code>card</code>, <code>debt</code>, <code>moneyyemekonline</code>, <code>tokenflexqr</code>, <code>payeqr</code>, <code>metropolqr</code>, <code>setcardqr</code>, <code>ticketqr</code>, <code>iyzico</code>, <code>setcardonline</code>, <code>iwalletcode</code>, <code>iwallet</code>, <code>payecode</code>, <code>multinetqr</code>, <code>setcardcode</code>, <code>metropolcode</code>, <code>tokenflexcode</code>, <code>tokenflexmobile</code>, <code>fire</code>, <code>edenredcode</code>, <code>edenred</code>, <code>multinetcode</code>, <code>sodexocode</code>, <code>personelyemegi</code>, <code>ikram</code>, <code>nopayment</code>, <code>cuzdan</code>, <code>ticketonline</code>, <code>edenredonline</code>, <code>sepetpara</code>, <code>pos</code>, <code>multinetonline</code>, <code>onlinecard2</code>, <code>tokenflexonline</code>, <code>garantipay</code>, <code>moneypay</code>, <code>winwin</code>, <code>smarticket</code>, <code>tokenflex</code>, <code>cio</code>, <code>sodexoonline</code>, <code>yemekmatik</code>, <code>setcard</code>, <code>paye</code>, <code>metropol</code>, <code>ticket</code>, <code>multinet</code>, <code>sodexomobile</code>, <code>sodexo</code>, <code>bkm</code>, <code>onlinecard</code></li>
 </ul>
+<blockquote>
+<p><strong>Not:</strong> Bazı ödeme tipleri test ortamında desteklenmeyebilir veya çalışmayabilir. Örneğin <code>onlinecard</code> test ortamında kullanılamayabilir.</p>
+</blockquote>
 <table>
 <thead>
 <tr>
