@@ -5,9 +5,11 @@ nav:
   - 'Entegrasyon': 'integration.md'
   - 'Entegrasyon Testi': 'integration_test.md'
   - 'Entegrasyon Checklist': 'integration_checklist.md'
+  - 'Canlı Ortam ve Restoran Bağlama': 'restaurant_connection.md'
   - 'İletişim ve Destek': 'contact.md'
 theme:
     name: readthedocs
+    custom_dir: overrides
     highlightjs: true
     hljs_languages:
       - python

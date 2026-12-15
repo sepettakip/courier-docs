@@ -1,37 +1,27 @@
 # Kurye Entegrasyonu Test Checklist
 
-Entegrasyonu tamamladıktan sonra test modülünü kullanarak aşağıdaki testlerin başarıyla geçildiğinden emin olunuz.
-Testlerin kontrol etmemiz için bizi bilgilendirin ve test için oluşturulan sipariş ID numaralarını bizimle paylaşınız.
+Bu kontroller Kurye Entegrasyon Paneli'nda otomatik olarak takip edilir; portaldaki "Genel Bakış" sayfasında her kontrolün güncel durumunu ve nasıl tetikleneceğini görebilirsiniz. Tüm kontroller başarılı olduğunda canlı ortam kaydınızı portal üzerinden oluşturabilirsiniz.
 
-## Kimlik Doğrulama (Check Credentials) Testi
+Kontroller, ayarlarınızı en son değiştirdiğiniz andan sonraki istek ve bildirimlere göre hesaplanır. Davranışı etkileyen bir ayarı (adres, uç nokta, başlık adı vb.) değiştirirseniz kontrolleri yeniden yapmanız gerekir.
 
-Restoranın, kurye firmasına bağlanma senaryosunun testidir.
+## Sepettakip'in Gönderdiği İstekler
 
-✅ CC-01 (Başarılı): Doğru kimlik bilgileri (username,password) ile bağlantı denemesi. (Beklenen: 200 OK)  
-✅ CC-02 (Hatalı): Yanlış veya eksik kimlik bilgileri ile bağlantı denemesi. (Beklenen: 400 Bad Request veya 401 Unauthorized)
+Kod     | Kontrol                                                                 | Nasıl tetiklenir
+------- | ----------------------------------------------------------------------- | -----------------------------------------------
+CC-01   | Doğru bilgilerle kimlik doğrulama 2xx döner.                            | Portal → Kimlik doğrulama testi (geçerli bilgiler)
+CC-02   | Hatalı bilgilerle kimlik doğrulama 4xx döner.                           | Portal → Kimlik doğrulama testi (geçersiz bilgiler)
+ORD-01  | Sipariş oluşturma 2xx döner.                                            | Portal → Test Siparişleri → Geçerli sipariş
+ORD-02  | Hatalı sipariş 4xx ve dokümandaki `error_code` değerlerinden birini döner. | Portal → Test Siparişleri → Hatalı adres
+CNL-01  | Sipariş iptali 2xx döner.                                               | Portal → Test Siparişleri → İptal et
 
-## Paket Oluşturma (Create Package) Testi
+## Sizin Gönderdiğiniz Durum Bildirimleri
 
-Restoranın gönderdiği paket bilgilerinin kurye sistemine doğru şekilde iletilmesini test eder.
+Kod    | Bildirim
+------ | -------------------------------------------------
+WH-01  | `assigned` — kurye atandı / yola çıktı
+WH-02  | `picked_up` — paket restorandan teslim alındı
+WH-03  | `delivered` — paket müşteriye teslim edildi
+WH-04  | `canceled` — kabul edilen sipariş sonradan iptal edildi
+WH-05  | `rejected` — sipariş kurye firması tarafından reddedildi
 
-✅ ORD-01 (Başarılı): Sipariş oluşturma testi 1.  
-✅ ORD-02 (Başarılı): Sipariş oluşturma testi 2.  
-✅ ORD-03 (Başarılı): Sipariş oluşturma testi 3.  
-✅ ORD-04 (Başarılı): Sipariş oluşturma testi 4.  
-✅ ORD-05 (Başarılı): Sipariş oluşturma testi 5.  
-✅ ORD-06 (Hatalı Adres): Geçersiz koordinat veya eksik adres bilgisi ile sipariş denemesi. (Beklenen: 400 Bad Request ve Hata Mesajı)
-
-## Sipariş Durum Güncellemeleri (Status Lifecycle) Testi
-
-Siparişin oluşturulduktan sonraki yaşam döngüsünün POS sistemine geri bildirilmesini test eder.
-
-### Operasyonel Akış
-
-✅ Yola Çıktı: Kuryenin restorana doğru harekete geçtiği durum güncellemesi.  
-✅ Teslim Aldı: Kuryenin paketi restorandan teslim aldığı durum güncellemesi.  
-✅ Teslim Edildi: Paketin müşteriye başarıyla ulaştırıldığı durum güncellemesi.
-
-### İstisnai Durumlar
-
-✅ İptal Edildi: Kabul edilen bir siparişin (müşteri kabul etmedi vs) sonradan iptal edilmesi.  
-✅ Reddedildi: Siparişin kurye firması tarafından (kapasite yetersizliği vb.) ilk aşamada reddedilmesi.
+WH-01, WH-02 ve WH-03 aynı sipariş üzerinden sırasıyla; WH-04 ve WH-05 ise ayrı test siparişleri üzerinden gönderilmelidir. Bildirimin kontrol listesine yansıması için Sepettakip'in bildirimi kabul etmesi (2xx) gerekir.

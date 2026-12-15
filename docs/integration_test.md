@@ -10,9 +10,11 @@ Bu servislerin çalışma mantığı şöyledir:
 
 Not: Test servislerinin tamamı test ortamında çalışır. Production ortamında kullanılamaz.
 
+**Kurye Entegrasyon Paneli** ([courier-partner.sepettakip.com](https://courier-partner.sepettakip.com)): Aşağıdaki servislerin tamamını kod yazmadan, test ortamı bilgilerinizle giriş yaptığınız portal üzerinden de kullanabilirsiniz. Portalda ayrıca servis adreslerinizi ve ayarlarınızı düzenleyebilir, test kontrollerinin durumunu görebilir ve tüm kontroller başarılı olduğunda canlı ortam kaydınızı oluşturabilirsiniz.
+
 **Test API Base URL**: `https://test-api.sepettakip.com`
 
-API-Key ve name bilgileri size e-posta ile iletilecektir.
+Courier-Company ve Api-Key bilgileri size e-posta ile iletilecektir. Portala da bu bilgilerle giriş yaparsınız.
 
 Not: Servisler bazen HTTP 502 (Bad Gateway) hatası dönebilir. Bu durumda 30 saniye bekleyip isteği tekrar göndermeniz önerilir.
 
@@ -44,7 +46,7 @@ Test restoranına eklenen erişim bilgileri silinmek istendiğinde bu servis kul
 
 ## Test Siparişlerini Listeleme
 
-Restoranlar, test siparişlerini Sepettakip arayüzünden görüntülemek istediklerinde, Sepettakip bu servisi kullanarak test siparişlerini listeler. Sizlerde bu işlemi gerçekleştirmek için bu servisi kullanabilirsiniz.
+Son 7 gün içinde oluşturulan test siparişlerini sayfalı olarak listeler.
 
 **Endpoint**: `/courier-company/test/package`  
 **Method**: `GET`
@@ -75,7 +77,7 @@ Sisteminizin sipariş alma (Create Package) kapasitesini test etmek için kullan
 }
 ```
 
-**Not**: 30 saniyede bir test sipariş oluşturabilirsiniz.
+**Not**: 15 saniyede bir test sipariş oluşturabilirsiniz.
 
 ## Test Sipariş Güncelleme
 
@@ -96,13 +98,14 @@ Oluşturduğunuz bir test siparişinin, restoran tarafından iptal edilmesi sena
 
 ## Test Siparişleri Logları
 
-Test ortamında oluşturulan siparişler ve yapılan işlemlerle ilgili log kayıtlarını görüntülemek için bu servisi kullanabilirsiniz. Bu servis, son 3 saat içinde gerçekleşen işlemleri döndürür ve isteğe bağlı olarak `package_id`, `direction` ve `action` parametreleriyle filtreleme yapılabilir.
+Test ortamında oluşturulan siparişler ve yapılan işlemlerle ilgili log kayıtlarını görüntülemek için bu servisi kullanabilirsiniz. Filtre verilmezse son 3 saat içinde gerçekleşen işlemleri döndürür; `order_id` veya `package_id` verilirse o siparişin tüm kayıtlarını döndürür.
 
 **Endpoint**: `/courier-company/test/log`  
 **Method**: `GET`  
 **Query Params**:
 
-- `package_id` (opsiyonel): Belirli bir siparişin loglarını filtreler.
+- `order_id` (opsiyonel): Belirli bir siparişin loglarını filtreler.
+- `package_id` (opsiyonel): Belirli bir paketin loglarını filtreler.
 - `direction` (opsiyonel): İletişim yönünü filtreler (`request` veya `response`).
 - `action` (opsiyonel): İşlem türünü filtreler (örn. `create_package`, `cancel_package` vb.).
 
@@ -124,6 +127,6 @@ Test ortamında oluşturulan siparişler ve yapılan işlemlerle ilgili log kay�
 **Notlar**:
 
 - Sadece test ortamında kullanılabilir.
-- Son 3 saat içindeki loglar döndürülür.
+- `order_id` veya `package_id` verilmezse son 3 saat içindeki loglar döndürülür.
 - Filtreleme parametreleri opsiyoneldir, kullanılmazsa tüm loglar listelenir.
 - Test restoranı atanmamış kurye firmaları loglara erişemez.
