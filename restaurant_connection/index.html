@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Canlı Ortam ve Restoran Bağlama - Sepettakip Kurye Entegrasyonu</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Canl\u0131 Ortam ve Restoran Ba\u011flama";
+        var mkdocs_page_input_path = "restaurant_connection.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/go.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/javascript.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/json.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/curl.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Sepettakip Kurye Entegrasyonu
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Giriş</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../integration/">Entegrasyon</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../integration_test/">Entegrasyon Testi</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../integration_checklist/">Entegrasyon Checklist</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Canlı Ortam ve Restoran Bağlama</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#canl-ortam-bilgileri">Canlı Ortam Bilgileri</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#restoran-baglama">Restoranı Bağlama</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#canlya-gecisten-sonra-degisiklik">Canlıya Geçişten Sonra Değişiklik</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../contact/">İletişim ve Destek</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Sepettakip Kurye Entegrasyonu</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Canlı Ortam ve Restoran Bağlama</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+<div class="admonition warning legacy-banner">
+  <p class="admonition-title">Bu doküman artık güncellenmemektedir</p>
+  <p>
+    Kurye entegrasyonu dokümantasyonu yeni adresine taşındı. Güncel bilgiler için lütfen
+    <a href="https://courier-partner.sepettakip.com"><strong>courier-partner.sepettakip.com</strong></a>
+    adresini kullanın.
+  </p>
+</div>
+
+                <h1 id="canl-ortam-ve-restoran-baglama">Canlı Ortam ve Restoran Bağlama</h1>
+<p>Bu sayfa, testleri tamamlayıp canlı ortam kaydınız oluşturulduktan sonra yapmanız gerekenleri anlatır.</p>
+<h2 id="canl-ortam-bilgileri">Canlı Ortam Bilgileri</h2>
+<p>Canlı ortam kaydınız, portaldaki &ldquo;Canlı ortama gönder&rdquo; adımıyla oluşturulur. Test ortamındaki ayarlarınız (uç noktalar, başlık adı, seçenekler) aynen aktarılır; yalnızca aşağıdakiler farklıdır:</p>
+<ul>
+<li><strong>Api-Key</strong>: Canlı ortam için yeni bir anahtar üretilir ve portalda bir kez gösterilir. Test anahtarı canlıda geçerli değildir.</li>
+<li><strong>Base URL</strong>: Ayarlar sayfasında canlı ortam adresi girdiyseniz o adres, girmediyseniz test adresiniz kullanılır.</li>
+<li><strong>Durum bildirimi adresi</strong>: <code>https://api.sepettakip.com/courier-company/package</code></li>
+</ul>
+<p>Durum bildirimlerinde başlıklar test ortamıyla aynıdır, yalnızca anahtar değişir:</p>
+<pre><code class="language-json">{
+  &quot;Courier-Company&quot;: &quot;&lt;COURIER_COMPANY_KEY&gt;&quot;,
+  &quot;Api-Key&quot;: &quot;&lt;CANLI_ORTAM_API_KEY&gt;&quot;
+}
+</code></pre>
+<p>Kaydınız önce <strong>pasif</strong> açılır. Ekibimiz kontrol edip aktifleştirdiğinde firmanız restoran panelinde seçilebilir hale gelir. Aktifleştirmeden önce restoranlar firmanızı göremez ve sipariş aktarılmaz.</p>
+<h2 id="restoran-baglama">Restoranı Bağlama</h2>
+<p>Her restoran firmanıza ayrı ayrı bağlanır. Akış şöyledir:</p>
+<ol>
+<li><strong>Restoranın erişim bilgilerini üretin.</strong> Restoranla anlaşma yaptığınızda, ona kendi sisteminizde geçerli olan erişim bilgilerini (varsayılan olarak <code>username</code> ve <code>password</code>) verin. <code>username</code> olarak restoranın Sepettakip ID&rsquo;sini kullanmanızı öneririz; <code>password</code> her restoran için ayrı üretilmelidir.</li>
+<li><strong>Restoran bilgileri Sepettakip paneline girer.</strong> Restoran, Sepettakip panelindeki kurye firması entegrasyonu ekranında firmanızı seçer ve bu bilgileri girer.</li>
+<li><strong>Bilgileri doğrularız.</strong> Sepettakip, girilen bilgileri canlı ortamdaki kimlik doğrulama ucunuza (<code>check-credentials</code>) gönderir. Servisiniz 200 dönerse entegrasyon kaydedilir; aksi halde restorana hata gösterilir.</li>
+<li><strong>Sipariş aktarımı başlar.</strong> Restoran sipariş aktarımını açtıktan sonra siparişleri paket oluşturma ucunuza (<code>create-package</code>) iletilir. Her istekte restoranın erişim bilgileri <code>auth</code> alanında gönderilir; siparişin hangi restorana ait olduğunu buradan anlarsınız.</li>
+<li><strong>Durum bildirimlerini gönderin.</strong> Her sipariş için durum değişikliklerini canlı ortam bildirim adresine, canlı ortam anahtarınızla gönderin.</li>
+</ol>
+<p>Restoran entegrasyonu kaldırırsa sipariş aktarımı durur ve erişim bilgileri silinir. Yeniden bağlanmak için aynı bilgileri tekrar girmesi yeterlidir.</p>
+<h2 id="canlya-gecisten-sonra-degisiklik">Canlıya Geçişten Sonra Değişiklik</h2>
+<p>Kaydınız aktifleştirildikten sonra adres, uç nokta veya ayar değişiklikleri portal üzerinden canlıya aktarılamaz. Bu tür değişiklikler için <a href="../contact/">İletişim</a> sayfasındaki teknik destek adresine yazın.</p>
+              
+
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../integration_checklist/" class="btn btn-neutral float-left" title="Entegrasyon Checklist"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../contact/" class="btn btn-neutral float-right" title="İletişim ve Destek">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../integration_checklist/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../contact/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -59,19 +59,15 @@
               <ul class="current">
                 <li class="toctree-l1 current"><a class="reference internal current" href="#">Entegrasyon Checklist</a>
     <ul class="current">
-    <li class="toctree-l2"><a class="reference internal" href="#kimlik-dogrulama-check-credentials-testi">Kimlik Doğrulama (Check Credentials) Testi</a>
+    <li class="toctree-l2"><a class="reference internal" href="#sepettakipin-gonderdigi-istekler">Sepettakip&rsquo;in Gönderdiği İstekler</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#paket-olusturma-create-package-testi">Paket Oluşturma (Create Package) Testi</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#siparis-durum-guncellemeleri-status-lifecycle-testi">Sipariş Durum Güncellemeleri (Status Lifecycle) Testi</a>
-        <ul>
-    <li class="toctree-l3"><a class="reference internal" href="#operasyonel-aks">Operasyonel Akış</a>
-    </li>
-    <li class="toctree-l3"><a class="reference internal" href="#istisnai-durumlar">İstisnai Durumlar</a>
-    </li>
-        </ul>
+    <li class="toctree-l2"><a class="reference internal" href="#sizin-gonderdiginiz-durum-bildirimleri">Sizin Gönderdiğiniz Durum Bildirimleri</a>
     </li>
     </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../restaurant_connection/">Canlı Ortam ve Restoran Bağlama</a>
                 </li>
               </ul>
               <ul>
@@ -101,36 +97,94 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
             <div class="section" itemprop="articleBody">
               
+<div class="admonition warning legacy-banner">
+  <p class="admonition-title">Bu doküman artık güncellenmemektedir</p>
+  <p>
+    Kurye entegrasyonu dokümantasyonu yeni adresine taşındı. Güncel bilgiler için lütfen
+    <a href="https://courier-partner.sepettakip.com"><strong>courier-partner.sepettakip.com</strong></a>
+    adresini kullanın.
+  </p>
+</div>
+
                 <h1 id="kurye-entegrasyonu-test-checklist">Kurye Entegrasyonu Test Checklist</h1>
-<p>Entegrasyonu tamamladıktan sonra test modülünü kullanarak aşağıdaki testlerin başarıyla geçildiğinden emin olunuz.
-Testlerin kontrol etmemiz için bizi bilgilendirin ve test için oluşturulan sipariş ID numaralarını bizimle paylaşınız.</p>
-<h2 id="kimlik-dogrulama-check-credentials-testi">Kimlik Doğrulama (Check Credentials) Testi</h2>
-<p>Restoranın, kurye firmasına bağlanma senaryosunun testidir.</p>
-<p>✅ CC-01 (Başarılı): Doğru kimlik bilgileri (username,password) ile bağlantı denemesi. (Beklenen: 200 OK)<br />
-✅ CC-02 (Hatalı): Yanlış veya eksik kimlik bilgileri ile bağlantı denemesi. (Beklenen: 400 Bad Request veya 401 Unauthorized)</p>
-<h2 id="paket-olusturma-create-package-testi">Paket Oluşturma (Create Package) Testi</h2>
-<p>Restoranın gönderdiği paket bilgilerinin kurye sistemine doğru şekilde iletilmesini test eder.</p>
-<p>✅ ORD-01 (Başarılı): Sipariş oluşturma testi 1.<br />
-✅ ORD-02 (Başarılı): Sipariş oluşturma testi 2.<br />
-✅ ORD-03 (Başarılı): Sipariş oluşturma testi 3.<br />
-✅ ORD-04 (Başarılı): Sipariş oluşturma testi 4.<br />
-✅ ORD-05 (Başarılı): Sipariş oluşturma testi 5.<br />
-✅ ORD-06 (Hatalı Adres): Geçersiz koordinat veya eksik adres bilgisi ile sipariş denemesi. (Beklenen: 400 Bad Request ve Hata Mesajı)</p>
-<h2 id="siparis-durum-guncellemeleri-status-lifecycle-testi">Sipariş Durum Güncellemeleri (Status Lifecycle) Testi</h2>
-<p>Siparişin oluşturulduktan sonraki yaşam döngüsünün POS sistemine geri bildirilmesini test eder.</p>
-<h3 id="operasyonel-aks">Operasyonel Akış</h3>
-<p>✅ Yola Çıktı: Kuryenin restorana doğru harekete geçtiği durum güncellemesi.<br />
-✅ Teslim Aldı: Kuryenin paketi restorandan teslim aldığı durum güncellemesi.<br />
-✅ Teslim Edildi: Paketin müşteriye başarıyla ulaştırıldığı durum güncellemesi.</p>
-<h3 id="istisnai-durumlar">İstisnai Durumlar</h3>
-<p>✅ İptal Edildi: Kabul edilen bir siparişin (müşteri kabul etmedi vs) sonradan iptal edilmesi.<br />
-✅ Reddedildi: Siparişin kurye firması tarafından (kapasite yetersizliği vb.) ilk aşamada reddedilmesi.</p>
+<p>Bu kontroller Kurye Entegrasyon Paneli&rsquo;nda otomatik olarak takip edilir; portaldaki &ldquo;Genel Bakış&rdquo; sayfasında her kontrolün güncel durumunu ve nasıl tetikleneceğini görebilirsiniz. Tüm kontroller başarılı olduğunda canlı ortam kaydınızı portal üzerinden oluşturabilirsiniz.</p>
+<p>Kontroller, ayarlarınızı en son değiştirdiğiniz andan sonraki istek ve bildirimlere göre hesaplanır. Davranışı etkileyen bir ayarı (adres, uç nokta, başlık adı vb.) değiştirirseniz kontrolleri yeniden yapmanız gerekir.</p>
+<h2 id="sepettakipin-gonderdigi-istekler">Sepettakip&rsquo;in Gönderdiği İstekler</h2>
+<table>
+<thead>
+<tr>
+<th>Kod</th>
+<th>Kontrol</th>
+<th>Nasıl tetiklenir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CC-01</td>
+<td>Doğru bilgilerle kimlik doğrulama 2xx döner.</td>
+<td>Portal → Kimlik doğrulama testi (geçerli bilgiler)</td>
+</tr>
+<tr>
+<td>CC-02</td>
+<td>Hatalı bilgilerle kimlik doğrulama 4xx döner.</td>
+<td>Portal → Kimlik doğrulama testi (geçersiz bilgiler)</td>
+</tr>
+<tr>
+<td>ORD-01</td>
+<td>Sipariş oluşturma 2xx döner.</td>
+<td>Portal → Test Siparişleri → Geçerli sipariş</td>
+</tr>
+<tr>
+<td>ORD-02</td>
+<td>Hatalı sipariş 4xx ve dokümandaki <code>error_code</code> değerlerinden birini döner.</td>
+<td>Portal → Test Siparişleri → Hatalı adres</td>
+</tr>
+<tr>
+<td>CNL-01</td>
+<td>Sipariş iptali 2xx döner.</td>
+<td>Portal → Test Siparişleri → İptal et</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sizin-gonderdiginiz-durum-bildirimleri">Sizin Gönderdiğiniz Durum Bildirimleri</h2>
+<table>
+<thead>
+<tr>
+<th>Kod</th>
+<th>Bildirim</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WH-01</td>
+<td><code>assigned</code> — kurye atandı / yola çıktı</td>
+</tr>
+<tr>
+<td>WH-02</td>
+<td><code>picked_up</code> — paket restorandan teslim alındı</td>
+</tr>
+<tr>
+<td>WH-03</td>
+<td><code>delivered</code> — paket müşteriye teslim edildi</td>
+</tr>
+<tr>
+<td>WH-04</td>
+<td><code>canceled</code> — kabul edilen sipariş sonradan iptal edildi</td>
+</tr>
+<tr>
+<td>WH-05</td>
+<td><code>rejected</code> — sipariş kurye firması tarafından reddedildi</td>
+</tr>
+</tbody>
+</table>
+<p>WH-01, WH-02 ve WH-03 aynı sipariş üzerinden sırasıyla; WH-04 ve WH-05 ise ayrı test siparişleri üzerinden gönderilmelidir. Bildirimin kontrol listesine yansıması için Sepettakip&rsquo;in bildirimi kabul etmesi (2xx) gerekir.</p>
               
+
             </div>
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
         <a href="../integration_test/" class="btn btn-neutral float-left" title="Entegrasyon Testi"><span class="icon icon-circle-arrow-left"></span> Previous</a>
-        <a href="../contact/" class="btn btn-neutral float-right" title="İletişim ve Destek">Next <span class="icon icon-circle-arrow-right"></span></a>
+        <a href="../restaurant_connection/" class="btn btn-neutral float-right" title="Canlı Ortam ve Restoran Bağlama">Next <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 
   <hr/>
@@ -156,7 +210,7 @@ Testlerin kontrol etmemiz için bizi bilgilendirin ve test için oluşturulan si
       <span><a href="../integration_test/" style="color: #fcfcfc">&laquo; Previous</a></span>
     
     
-      <span><a href="../contact/" style="color: #fcfcfc">Next &raquo;</a></span>
+      <span><a href="../restaurant_connection/" style="color: #fcfcfc">Next &raquo;</a></span>
     
   </span>
 </div>
